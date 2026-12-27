@@ -449,9 +449,16 @@ def port_scanner():
         3306: "MySQL",
         5432: "PostgreSQL",
         6379: "Redis",
+        2121: "FTP-Alt",
         8080: "HTTP-Alt",
         8443: "HTTPS-Alt",
     }
+    extra = input("Extra ports comma-separated (blank for none, e.g. 2121,9000): ").strip()
+    if extra:
+        for item in extra.split(","):
+            item = item.strip()
+            if item.isdigit() and 1 <= int(item) <= 65535:
+                common_ports.setdefault(int(item), "Custom")
     findings = []
 
     def scan_port(port):
@@ -460,12 +467,12 @@ def port_scanner():
             if s.connect_ex((ip, port)) == 0:
                 banner = grab_banner(ip, port)
                 banner_str = f" | Banner: {banner}" if banner else ""
-                msg = f"[OPEN] Port {port}/TCP ({common_ports[port]}){banner_str}"
+                msg = f"[OPEN] Port {port}/TCP ({common_ports.get(port, 'Unknown')}){banner_str}"
                 print(msg)
                 findings.append(msg)
 
     print(f"[*] Scanning {len(common_ports)} critical ports on {ip}...\n")
-    with ThreadPoolExecutor(max_workers=11) as ex:
+    with ThreadPoolExecutor(max_workers=min(32, len(common_ports))) as ex:
         ex.map(scan_port, common_ports.keys())
 
     if findings:

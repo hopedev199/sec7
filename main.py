@@ -1,7 +1,6 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.expanduser("~"))
 import toolkit_v6 as v6
 
 from core.scope_guard import ScopeGuardClient

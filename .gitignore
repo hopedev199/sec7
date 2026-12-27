@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/scope.txt
+data/baseline_hashes.json
+cookies.txt
+report_*.txt
+report_*.json
+disclosures/
+*.pcap
+*.apk
+.env

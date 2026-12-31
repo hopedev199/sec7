@@ -2,6 +2,16 @@
 
 A modular, scope-enforced Python security reconnaissance, traffic inspection, and vulnerability disclosure suite built for mobile security research and AppSec auditing.
 
+
+## Sister tools
+
+- **apiguard** - Static security scanner for Python APIs, IDOR auditor: https://github.com/hopedev199/apiguard
+- **webguard** - Scan a live website for XSS, SQLi, IDOR, exposed .env: https://github.com/hopedev199/webguard
+
+sec7 is the mobile Termux toolkit. APIGuard scans API code. Webguard scans the running website.
+
+If sec7 helps you, please star the repo.
+
 ## Architecture & Core Capabilities
 
 ### 1. Scope-Guarded & Audit Suite (v7.0)
